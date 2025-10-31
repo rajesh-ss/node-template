@@ -1,7 +1,7 @@
 import express from "express";
 import type { Request, Response } from "express";
 import dotenv from "dotenv";
-import userRoutes from "./routes/userRoutes.ts";
+import userRoutes from "./routes/user.routes.ts";
 import { loggers } from "./middleware/logger.ts";
 import dbConnect from "./config/db.ts";
 

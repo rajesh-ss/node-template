@@ -39,6 +39,12 @@
       ],
       "@logs/*": [
         "logs/*"
+      ],
+      "@config/*": [
+        "config/*"
+      ],
+      "@services/*": [
+        "services/*"
       ]
     }
   },
