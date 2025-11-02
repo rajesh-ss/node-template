@@ -1,10 +1,3 @@
-// const dbConnect = (): void => {
-//   // Simulate database connection
-//   console.log("Database connected!");
-// };
-
-// export default dbConnect;
-
 import mongoose from "mongoose";
 
 const dbConnect = async (): Promise<void> => {

@@ -38,7 +38,7 @@
         "routes/*"
       ],
       "@logs/*": [
-        "logs/*"
+        "./logs/*"
       ],
       "@config/*": [
         "config/*"

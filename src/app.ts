@@ -2,8 +2,10 @@ import express from "express";
 import type { Request, Response } from "express";
 import dotenv from "dotenv";
 import userRoutes from "./routes/user.routes.ts";
+import authRoutes from "./routes/auth.routes.ts";
 import { loggers } from "./middleware/logger.ts";
 import dbConnect from "./config/db.ts";
+import { errorHandler } from "./middleware/errroHandler.middleware.ts";
 
 dotenv.config();
 dbConnect();
@@ -37,7 +39,10 @@ app.get(
   }
 );
 
+app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
+
+app.use(errorHandler); // should always be last
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
