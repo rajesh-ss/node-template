@@ -1,18 +1,25 @@
 import mongoose, { Schema, Document, Model } from "mongoose";
+import z from "zod";
 
-export interface IUser extends Document {
-  userId: string;
-  firstName: string;
-  lastName: string;
-  email: string;
-  password: string;
-  role: number;
-  createAt: Date;
-  updatedAt: Date;
-  applicationId: string | null;
-}
+export const userSchema = z.object({
+  userId: z.string().min(1, "userId is required"),
+  firstName: z.string().min(1, "firstName is required"),
+  lastName: z.string().min(1, "lastName is required"),
+  email: z.string().email("Invalid email address"),
+  password: z.string().min(1, "password is required"),
+  role: z.number().int().nonnegative(),
+  createAt: z.date().default(() => new Date()),
+  updatedAt: z.date().default(() => new Date()),
+  applicationId: z.string().nullable().default(null),
+  failedLoginAttempts: z.number().int().nonnegative().default(0),
+  lockUntil: z.date().nullable().default(null),
+  previousPsw: z.array(z.string()).default([]),
+});
 
-const userSchema = new Schema<IUser>({
+export type userSchemaType = z.infer<typeof userSchema>;
+export interface userSchemaWithMong extends userSchemaType, Document {}
+
+const userSchemaModel = new Schema<userSchemaWithMong>({
   userId: { type: String, required: true, unique: true },
   firstName: { type: String, required: true },
   lastName: { type: String, required: true },
@@ -22,9 +29,10 @@ const userSchema = new Schema<IUser>({
   createAt: { type: Date, default: Date.now },
   updatedAt: { type: Date, default: Date.now },
   applicationId: { type: String, default: null },
+  failedLoginAttempts: { type: Number, default: 0 },
+  lockUntil: { type: Date, default: null },
+  previousPsw: { type: [String], default: [] },
 });
 
-export const UserModel: Model<IUser> = mongoose.model<IUser>(
-  "User",
-  userSchema
-);
+export const UserModel: Model<userSchemaWithMong> =
+  mongoose.model<userSchemaWithMong>("User", userSchemaModel);

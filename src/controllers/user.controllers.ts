@@ -1,12 +1,11 @@
 import type { NextFunction, Request, Response } from "express";
 import { UserService } from "../services/user.services.ts";
 import { v4 as uuidv4 } from "uuid";
-import { RoleValues } from "../constants/role.ts";
+import { RoleNames, RoleValues } from "../constants/role.ts";
 import type { RoleNameTypes } from "../constants/role.ts";
-import type { IUser } from "../models/user.model.ts";
-// import bcrypt from "bcryptjs";
+import type { userSchemaType } from "../models/user.model.ts";
 import { AppError } from "../utils/appError.utils.ts";
-// import { AppError } from "@utils/appError.utils.ts";
+import z from "zod";
 
 interface createUserPayloadType {
   userId: string;
@@ -21,6 +20,36 @@ interface createUserPayloadType {
 const userService = new UserService();
 
 export class UserController {
+  static createUserSchema = z.object({
+    body: z.object({
+      firstName: z
+        .string()
+        .min(1, "First name is required")
+        .max(30, "First name cannot more than 30 characters"),
+      lastName: z
+        .string()
+        .min(1, "Last name is required")
+        .max(30, "Last name cannot be more than 30 characters"),
+      email: z.string().email("Invalid email"),
+      password: z
+        .string()
+        .min(6, { message: "Password must be at least 6 characters long" })
+        .max(16, { message: "Password must not exceed 16 characters" })
+        .refine((val: string) => /[0-9]/.test(val), {
+          message: "Password must contain at least one number",
+        })
+        .refine((val: string) => /[A-Z]/.test(val), {
+          message: "Password must contain at least one uppercase letter",
+        })
+        .refine((val: string) => /[!@#$%^&*(),.?":{}|<>_\-+=]/.test(val), {
+          message: "Password must contain at least one special character",
+        }),
+      role: z.enum(RoleNames, {
+        error: "Invalid role",
+      }),
+    }),
+  });
+
   async createUser(
     req: Request<{}, {}, createUserPayloadType>,
     res: Response,
@@ -29,7 +58,7 @@ export class UserController {
     try {
       // const now = new Date();
 
-      const body: Partial<IUser> = {
+      const body: Partial<userSchemaType> = {
         applicationId: uuidv4(),
         userId: uuidv4(),
         firstName: req?.body?.firstName,
@@ -37,8 +66,6 @@ export class UserController {
         email: req?.body?.email,
         password: req?.body?.password,
         role: RoleValues[req?.body?.role] as number,
-        // createAt: now,
-        // updatedAt: now,
       };
       const user = await userService.createUser(body);
       return res.status(201).json(user);

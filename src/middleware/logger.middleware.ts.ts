@@ -12,12 +12,12 @@ export const loggers = (
   next: NextFunction
 ): void => {
   // Convert the module's import.meta.url to a file path
-  console.log("loggers");
-  console.log("env", process.env.NODE_ENV);
+  // console.log("loggers");
+  // console.log("env", process.env.NODE_ENV);
 
   const __filename = fileURLToPath(import.meta.url);
   const __logdirname = path.join(__filename, "../../../logs");
-  console.log(__logdirname);
+  // console.log(__logdirname);
   // const __dirname = path.dirname(__filename);
   // const __dirname = path.dirname("@logs");
 

@@ -3,7 +3,7 @@ import type { Request, Response } from "express";
 import dotenv from "dotenv";
 import userRoutes from "./routes/user.routes.ts";
 import authRoutes from "./routes/auth.routes.ts";
-import { loggers } from "./middleware/logger.ts";
+import { loggers } from "./middleware/logger.middleware.ts.ts";
 import dbConnect from "./config/db.ts";
 import { errorHandler } from "./middleware/errroHandler.middleware.ts";
 
