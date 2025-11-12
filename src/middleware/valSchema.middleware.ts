@@ -22,9 +22,8 @@ export const validateRequest =
         params: req.params,
         query: req.query,
       });
-      return next(); // ✅ All good, move on to controller
+      return next();
     } catch (error: any) {
-      //   console.log(`Error`, error);
       const zodErrors = formatZodError(error)?.join(",");
       const message =
         zodErrors && zodErrors?.length > 0 ? zodErrors : "Invalid request data";

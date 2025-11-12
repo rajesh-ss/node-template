@@ -8,12 +8,24 @@ export class UserDAO {
     return await UserModel.create(userData);
   }
 
-  async findByEmail(email: string): Promise<userSchemaType | null> {
+  async findByUsrEmail(email: string): Promise<userSchemaType | null> {
     return await UserModel.findOne({ email });
   }
 
   async findAll(): Promise<userSchemaType[]> {
     return await UserModel.find();
+  }
+
+  async findOneAndUpdate(
+    filter: Partial<userSchemaType>,
+    updateData: Partial<userSchemaType>,
+    options: Record<string, unknown> = { new: true }
+  ): Promise<userSchemaType | null> {
+    return await UserModel.findOneAndUpdate(filter, updateData, options);
+  }
+
+  async findById(userId: string): Promise<userSchemaType[] | null> {
+    return await UserModel.findOne({ userId: userId });
   }
 
   async updateById(

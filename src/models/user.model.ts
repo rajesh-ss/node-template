@@ -6,7 +6,17 @@ export const userSchema = z.object({
   firstName: z.string().min(1, "firstName is required"),
   lastName: z.string().min(1, "lastName is required"),
   email: z.string().email("Invalid email address"),
-  password: z.string().min(1, "password is required"),
+  // password: z.string().min(1, "password is required"),
+  password: z
+    .string()
+    .min(6, { message: "Password must be at least 6 characters long" })
+    .max(16, { message: "Password must not exceed 16 characters" })
+    .refine((val: string) => /[0-9]/.test(val), {
+      message: "Password must contain at least one number",
+    })
+    .refine((val: string) => /[A-Z]/.test(val), {
+      message: "Password must contain at least one uppercase letter",
+    }),
   role: z.number().int().nonnegative(),
   createAt: z.date().default(() => new Date()),
   updatedAt: z.date().default(() => new Date()),

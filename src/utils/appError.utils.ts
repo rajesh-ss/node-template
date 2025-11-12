@@ -1,3 +1,8 @@
+import {
+  ERROR_CODES,
+  type ErrorCodeKeys,
+} from "../constants/errorCodes.constants.ts";
+
 // utils/AppError.ts
 export class AppError extends Error {
   public readonly statusCode: number;
@@ -18,5 +23,10 @@ export class AppError extends Error {
     this.isOperational = isOperational;
 
     Error.captureStackTrace(this);
+  }
+
+  static fromCode(code: ErrorCodeKeys, overrideMessage?: string) {
+    const { message, statusCode } = ERROR_CODES[code];
+    return new AppError(overrideMessage || message, statusCode, code);
   }
 }

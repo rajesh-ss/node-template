@@ -4,7 +4,7 @@ import dotenv from "dotenv";
 import userRoutes from "./routes/user.routes.ts";
 import authRoutes from "./routes/auth.routes.ts";
 import { loggers } from "./middleware/logger.middleware.ts.ts";
-import dbConnect from "./config/db.ts";
+import dbConnect from "./config/db.config.ts";
 import { errorHandler } from "./middleware/errroHandler.middleware.ts";
 
 dotenv.config();

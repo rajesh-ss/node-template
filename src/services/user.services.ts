@@ -1,49 +1,54 @@
 import bcrypt from "bcryptjs";
-import { BaseService } from "../services/base.services.ts";
-import { UserModel } from "../models/user.model.ts";
-import type {
-  userSchemaType,
-  userSchemaWithMong,
-} from "../models/user.model.ts";
+import type { userSchemaType } from "../models/user.model.ts";
 import { v4 as uuidv4 } from "uuid";
+import { RoleValues } from "../constants/role.constants.ts";
+import { UserDAO } from "../dao/user.dao.ts";
+import { AppError } from "../utils/appError.utils.ts";
+import type { createUserSchemaType } from "../schema/user.schema.ts";
+const userDAO = new UserDAO();
 
-export class UserService extends BaseService<userSchemaWithMong> {
+export class UserService {
   constructor() {
-    super(UserModel);
+    // super(UserModel);
   }
 
   // Create new user with hashed password and generated userId
   async createUser(
-    data: Partial<userSchemaType>
+    data: createUserSchemaType
   ): Promise<Partial<userSchemaType>> {
-    // if password is not defined
-    if (data?.password === undefined) {
-      throw new Error("Invalid email or password");
-    }
-
     const hashedPassword = await bcrypt.hash(data?.password, 10);
 
     // check if the email id is already present
-    // const isUsrPresent = await UserModel.findOne({ email: data?.email });
+    const isUsrPresent = await userDAO.findByUsrEmail(data?.email);
 
     // Custom error with code
-    // if (isUsrPresent) {
-    //   throw new AppError("User already exists", 409, "USER_ALREADY_EXISTS");
-    // }
+    if (isUsrPresent) {
+      throw AppError.fromCode("USER_EXIST");
+    }
 
-    const user = await this.create({
+    const user = await userDAO.onboardUser({
       ...data,
+      applicationId: uuidv4(),
       userId: uuidv4(),
       password: hashedPassword,
       createAt: new Date(),
       updatedAt: new Date(),
+      role: RoleValues[data?.role] as number,
     });
 
     return user;
   }
 
+  async getAllUsers(): Promise<Partial<userSchemaType[]>> {
+    return await userDAO.findAll();
+  }
+
+  async getUserById(userId: string): Promise<Partial<userSchemaType[] | null>> {
+    return await userDAO.findById(userId);
+  }
+
   async findByEmail(email: string): Promise<userSchemaType | null> {
-    return this.model.findOne({ email });
+    return await userDAO.findByUsrEmail(email);
   }
 
   async comparePassword(plain: string, hashed: string): Promise<boolean> {
@@ -54,8 +59,9 @@ export class UserService extends BaseService<userSchemaWithMong> {
     userId: string,
     newPassword: string
   ): Promise<userSchemaType | null> {
+    const userDAO = new UserDAO();
     const hashed = await bcrypt.hash(newPassword, 10);
-    return this.model.findOneAndUpdate(
+    return await userDAO.findOneAndUpdate(
       { userId },
       { password: hashed },
       { new: true }

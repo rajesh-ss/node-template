@@ -1,3 +1,61 @@
+// {
+//   "compilerOptions": {
+//     "module": "ESNext",
+//     "moduleResolution": "Bundler",
+//     "verbatimModuleSyntax": true,
+//     "target": "esnext",
+//     "types": [],
+//     "rootDir": "./src",
+//     "outDir": "./dist",
+//     "sourceMap": true,
+//     "declaration": true,
+//     "declarationMap": true,
+//     "noUncheckedIndexedAccess": true,
+//     "strict": true,
+//     "exactOptionalPropertyTypes": true,
+//     "jsx": "react-jsx",
+//     "isolatedModules": true,
+//     "noUncheckedSideEffectImports": true,
+//     "moduleDetection": "force",
+//     "skipLibCheck": true,
+//     "noEmit": true,
+//     "allowImportingTsExtensions": true,
+//     "baseUrl": "./src",
+//     "paths": {
+//       "@models/*": [
+//         "models/*"
+//       ],
+//       "@utils/*": [
+//         "utils/*"
+//       ],
+//       "@controllers/*": [
+//         "controllers/*"
+//       ],
+//       "@middleware/*": [
+//         "middleware/*"
+//       ],
+//       "@routes/*": [
+//         "routes/*"
+//       ],
+//       "@logs/*": [
+//         "./logs/*"
+//       ],
+//       "@config/*": [
+//         "config/*"
+//       ],
+//       "@services/*": [
+//         "services/*"
+//       ]
+//     }
+//   },
+//   "include": [
+//     "src/**/*.ts",
+//     "src/**/*.tsx"
+//   ],
+//   "exclude": [
+//     "node_modules"
+//   ]
+// }
 {
   "compilerOptions": {
     "module": "ESNext",
@@ -20,33 +78,6 @@
     "skipLibCheck": true,
     "noEmit": true,
     "allowImportingTsExtensions": true,
-    "baseUrl": "./src",
-    "paths": {
-      "@models/*": [
-        "models/*"
-      ],
-      "@utils/*": [
-        "utils/*"
-      ],
-      "@controllers/*": [
-        "controllers/*"
-      ],
-      "@middleware/*": [
-        "middleware/*"
-      ],
-      "@routes/*": [
-        "routes/*"
-      ],
-      "@logs/*": [
-        "./logs/*"
-      ],
-      "@config/*": [
-        "config/*"
-      ],
-      "@services/*": [
-        "services/*"
-      ]
-    }
   },
   "include": [
     "src/**/*.ts",

@@ -2,7 +2,7 @@ import bcrypt from "bcryptjs";
 import { UserModel } from "../models/user.model.ts";
 
 import { JwtUtils } from "../utils/jwt.utils.ts";
-import { RoleNames, Roles } from "../constants/role.ts";
+import { RoleNames, Roles } from "../constants/role.constants.ts";
 
 const jwtUtils = new JwtUtils();
 
