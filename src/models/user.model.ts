@@ -29,20 +29,44 @@ export const userSchema = z.object({
 export type userSchemaType = z.infer<typeof userSchema>;
 export interface userSchemaWithMong extends userSchemaType, Document {}
 
-const userSchemaModel = new Schema<userSchemaWithMong>({
-  userId: { type: String, required: true, unique: true },
-  firstName: { type: String, required: true },
-  lastName: { type: String, required: true },
-  email: { type: String, required: true },
-  password: { type: String, required: true },
-  role: { type: Number, required: true },
-  createAt: { type: Date, default: Date.now },
-  updatedAt: { type: Date, default: Date.now },
-  applicationId: { type: String, default: null },
-  failedLoginAttempts: { type: Number, default: 0 },
-  lockUntil: { type: Date, default: null },
-  previousPsw: { type: [String], default: [] },
-});
+const userSchemaModel = new Schema<userSchemaWithMong>(
+  {
+    userId: { type: String, required: true, unique: true },
+    firstName: { type: String, required: true },
+    lastName: { type: String, required: true },
+    email: { type: String, required: true },
+    password: { type: String, required: true },
+    role: { type: Number, required: true },
+    createAt: { type: Date, default: Date.now },
+    updatedAt: { type: Date, default: Date.now },
+    applicationId: { type: String, default: null },
+    failedLoginAttempts: { type: Number, default: 0 },
+    lockUntil: { type: Date, default: null },
+    previousPsw: { type: [String], default: [] },
+  },
+  {
+    toObject: {
+      transform(_, ret: any) {
+        delete ret?.password;
+        delete ret?.__v;
+        delete ret._id;
+        delete ret.failedLoginAttempts;
+        delete ret.lockUntil;
+        delete ret.previousPsw;
+      },
+    },
+    toJSON: {
+      transform(_, ret: any) {
+        delete ret.password;
+        delete ret.__v;
+        delete ret._id;
+        delete ret.failedLoginAttempts;
+        delete ret.lockUntil;
+        delete ret.previousPsw;
+      },
+    },
+  }
+);
 
 export const UserModel: Model<userSchemaWithMong> =
   mongoose.model<userSchemaWithMong>("User", userSchemaModel);

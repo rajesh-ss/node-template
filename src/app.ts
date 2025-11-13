@@ -18,27 +18,6 @@ app.get("/", (req: Request<string>, res: Response<string>) => {
   res.send("Hello Working fine");
 });
 
-app.get(
-  "/s/:slug",
-  (
-    req: Request<
-      { slug: string },
-      any,
-      any,
-      {
-        page: string | undefined;
-        pageSize: string | undefined;
-        totalPages: string | undefined;
-      }
-    >,
-    res: Response<string>
-  ) => {
-    console.log("Here is our params", req?.params?.slug);
-    console.log("Here is our query", req?.query);
-    res.send("Hello");
-  }
-);
-
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 
