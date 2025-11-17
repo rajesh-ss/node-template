@@ -26,10 +26,12 @@ export class AuthController {
       maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
     });
 
+    // console.log("This is the data: ", data);
+
     return successResponse(res, 200, `Login successful`, {
-      data: data.user,
-      accessToken: data.accessToken,
-      refreshToken: data.refreshToken,
+      data: data,
+      // accessToken: data.accessToken,
+      // refreshToken: data.refreshToken,
     });
   }
 

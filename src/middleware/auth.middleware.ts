@@ -1,8 +1,6 @@
 import type { Request, Response, NextFunction } from "express";
-import { JwtUtils } from "../utils/jwt.utils.ts";
 import { AppError } from "../utils/appError.utils.ts";
-
-const jwtUtils = new JwtUtils();
+import { jwtUtil } from "../utils/jwt.instance.utils.ts";
 
 export class AuthMiddleware {
   static authenticate(req: Request, res: Response, next: NextFunction) {
@@ -16,7 +14,7 @@ export class AuthMiddleware {
       let decoded;
 
       try {
-        decoded = jwtUtils.verifyAccessToken(token);
+        decoded = jwtUtil.verifyAccessToken(token);
       } catch (err: any) {
         // if the token is expired
         if (err.name === "TokenExpiredError") {

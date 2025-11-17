@@ -1,6 +1,5 @@
 import express from "express";
 import type { Request, Response } from "express";
-import dotenv from "dotenv";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 
@@ -10,9 +9,8 @@ import { loggers } from "./middleware/logger.middleware.ts.ts";
 import dbConnect from "./config/db.config.ts";
 import { errorHandler } from "./middleware/errroHandler.middleware.ts";
 import { AuthMiddleware } from "./middleware/auth.middleware.ts";
-
-dotenv.config();
-dbConnect();
+import { jwtUtil } from "./utils/jwt.instance.utils.ts";
+import { envVar } from "./config/env.config.ts";
 
 const app = express();
 app.use(cookieParser()); // parse cookies into req.cookies
@@ -23,7 +21,11 @@ app.use(
     credentials: true,
   })
 );
+
 app.use(loggers);
+await jwtUtil.init();
+
+dbConnect();
 
 app.get("/", (req: Request<string>, res: Response<string>) => {
   res.send("Hello Working fine");
@@ -34,8 +36,8 @@ app.use("/api/users", AuthMiddleware.authenticate, userRoutes);
 
 app.use(errorHandler); // should always be last
 
-const PORT = process.env.PORT || 3000;
+const PORT = envVar.PORT || 3000;
+
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
-  console.log("process.env.PORT", process.env.PORT);
 });

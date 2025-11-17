@@ -6,5 +6,5 @@
 	"ignore": [
 		"src/**/*.test.ts"
 	],
-	"exec": "node --loader ts-node/esm ./src/app.ts"
+	"exec": "node --loader ts-node/esm ./src/app.ts --require ./src/env-loader.ts src/app.ts"
 }

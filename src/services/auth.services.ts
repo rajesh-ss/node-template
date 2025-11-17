@@ -1,11 +1,10 @@
 import bcrypt from "bcryptjs";
 import { UserModel } from "../models/user.model.ts";
 
-import { JwtUtils } from "../utils/jwt.utils.ts";
+import { jwtUtil } from "../utils/jwt.instance.utils.ts";
 import { RoleNames, Roles } from "../constants/role.constants.ts";
 import { AppError } from "../utils/appError.utils.ts";
-
-const jwtUtils = new JwtUtils();
+import { v4 as uuidv4 } from "uuid";
 
 export class AuthService {
   async login(email: string, password: string) {
@@ -21,18 +20,20 @@ export class AuthService {
       throw AppError.fromCode("INVALID_CREDENTIALS");
     }
 
-    const payload = {
+    const JWTpayload = {
       // userId: user.userId,
       email: user.email,
       role: RoleNames[user.role as Roles],
+      jti: uuidv4(),
+      sub: user.userId,
     };
-    const token = jwtUtils.generateTokens(payload);
+    const token = await jwtUtil.generateTokens(JWTpayload);
     return { user, ...token };
   }
 
   async refreshAccessToken(refreshAccessToken: string) {
     try {
-      const newAccessToken = jwtUtils.regenerateAccessToken(refreshAccessToken);
+      const newAccessToken = jwtUtil.regenerateAccessToken(refreshAccessToken);
       return { accessToken: newAccessToken };
     } catch {
       throw new Error("Invalid or expired refresh token");
