@@ -18,8 +18,10 @@ export class JwtUtils {
   private readonly refreshExpiresIn: number;
 
   constructor() {
-    this.accessSecret = process.env.JWT_ACCESS_SECRET || "access-secret";
-    this.refreshSecret = process.env.JWT_REFRESH_SECRET || "refresh-secret";
+    this.accessSecret =
+      process.env.JWT_ACCESS_SECRET || "my_super_secret_jwt_key";
+    this.refreshSecret =
+      process.env.JWT_REFRESH_SECRET || "my_refresh_token_secret";
     this.accessExpiresIn = Number(process.env.JWT_EXPIRES_IN) || 15;
     this.refreshExpiresIn = Number(process.env.JWT_REFRESH_EXP) || 1;
   }
@@ -38,7 +40,9 @@ export class JwtUtils {
   }
 
   verifyAccessToken(token: string): JwtPayload {
-    return jwt.verify(token, this.accessSecret) as JwtPayload;
+    return jwt.verify(token, this.accessSecret, {
+      // algorithms: ["HS256"],
+    }) as JwtPayload;
   }
 
   verifyRefreshToken(token: string): JwtPayload {

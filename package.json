@@ -9,7 +9,11 @@
 		"build": "tsc"
 	},
 	"dependencies": {
+		"@types/cookie-parser": "^1.4.10",
+		"@types/cors": "^2.8.19",
 		"bcryptjs": "^3.0.2",
+		"cookie-parser": "^1.4.7",
+		"cors": "^2.8.5",
 		"dotenv": "^16.6.1",
 		"express": "^4.21.2",
 		"jsonwebtoken": "^9.0.2",

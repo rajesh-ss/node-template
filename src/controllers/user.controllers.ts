@@ -6,11 +6,7 @@ import { successResponse } from "../utils/successRes.utils.ts";
 const userService = new UserService();
 
 export class UserController {
-  async createUser(
-    req: Request<{}, {}, createUserSchemaType>,
-    res: Response,
-    next: NextFunction
-  ) {
+  async createUser(req: Request<{}, {}, createUserSchemaType>, res: Response) {
     const body: createUserSchemaType = {
       firstName: req?.body?.firstName,
       lastName: req?.body?.lastName,

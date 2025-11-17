@@ -3,6 +3,7 @@ import { UserModel } from "../models/user.model.ts";
 
 import { JwtUtils } from "../utils/jwt.utils.ts";
 import { RoleNames, Roles } from "../constants/role.constants.ts";
+import { AppError } from "../utils/appError.utils.ts";
 
 const jwtUtils = new JwtUtils();
 
@@ -11,33 +12,21 @@ export class AuthService {
     const user = await UserModel.findOne({ email });
 
     if (!user) {
-      throw new Error("Invalid email or password");
+      throw AppError.fromCode("INVALID_CREDENTIALS");
     }
 
-    // console.log(user);
-    // console.log(password);
-
-    // const hashedPassword = await bcrypt.hash("1234", 10);
-    console.log(user);
-    console.log(user.password);
-    console.log(password);
-
-    // const trimmedHash = user.password.trim();
-
     const isPasswordValid = await bcrypt.compare(password, user.password);
-    console.log(isPasswordValid);
+
     if (!isPasswordValid) {
-      throw new Error("Invalid email or password");
+      throw AppError.fromCode("INVALID_CREDENTIALS");
     }
 
     const payload = {
-      userId: user.userId,
+      // userId: user.userId,
       email: user.email,
       role: RoleNames[user.role as Roles],
     };
-
     const token = jwtUtils.generateTokens(payload);
-
     return { user, ...token };
   }
 
